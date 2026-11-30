@@ -12,7 +12,7 @@ animations = [{
 "texture": ExtResource("2_dqkch")
 }],
 "loop": 0,
-"name": &"down",
+"name": &"test_down",
 "speed": 5.0
 }, {
 "frames": [{
@@ -20,7 +20,7 @@ animations = [{
 "texture": ExtResource("3_qlg0r")
 }],
 "loop": 0,
-"name": &"right",
+"name": &"test_side",
 "speed": 5.0
 }, {
 "frames": [{
@@ -28,7 +28,7 @@ animations = [{
 "texture": ExtResource("4_tuyoq")
 }],
 "loop": 0,
-"name": &"up",
+"name": &"test_up",
 "speed": 5.0
 }]
 
@@ -38,4 +38,4 @@ script = ExtResource("1_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=622273655]
 sprite_frames = SubResource("SpriteFrames_1vivr")
-animation = &"right"
+animation = &"test_side"

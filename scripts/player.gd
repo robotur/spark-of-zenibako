@@ -25,12 +25,19 @@ func process_movement() -> void:
 		print("play idle anim")
 		
 func update_animation(prefix: String, dir: Vector2) -> void:
+	var next_anim: String
+	var next_flip_h: bool = false
+	
 	if abs(dir.x) > abs(dir.y):
-		anim.flip_h = dir.x <0.0
-		anim.play(prefix + "_side")
+		next_flip_h = dir.x <0.0
+		next_anim = prefix + "_side"
 	else:
-		anim.flip_h = false
+		next_flip_h = false
 		if dir.y < 0.0:
 			anim.play(prefix + "_up")
 		else:
 			anim.play(prefix + "_down")
+	anim.flip_h = next_flip_h
+	
+	if anim.animation != next_anim or not anim.is_playing():
+		anim.play(next_anim)

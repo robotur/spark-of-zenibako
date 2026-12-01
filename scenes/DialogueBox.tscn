@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://rsksfakmm65b"]
+
+[ext_resource type="Script" uid="uid://c1m8easoye8rw" path="res://scripts/dialogue_box.gd" id="1_r2og1"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1302020351]
+script = ExtResource("1_r2og1")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1525121858]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -201.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=426814682]
+custom_minimum_size = Vector2(1120, 168)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1893663082]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1362191729]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Npc name"
+
+[node name="TextLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=460057291]
+custom_minimum_size = Vector2(1116, 168)
+layout_mode = 2
+text = "npc text test"
+autowrap_mode = 2

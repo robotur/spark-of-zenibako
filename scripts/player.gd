@@ -1,13 +1,20 @@
 extends CharacterBody2D
-@export var speed: float = 200.0
+@export var speed: float = 100.0
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
 var facing: Vector2 = Vector2.DOWN
-
+var can_move: bool = true
 #this line runs the godot-specific functions
 #to make the player move
 func _physics_process(delta: float) -> void:
+	
+	if not can_move:
+		velocity = Vector2.ZERO
+		print("updated anim to Idle bc ur talking to npc. fix later")
+		 #update_animation("idle", facing)
+		return
+	
 	process_movement()
 	move_and_slide()
 	
@@ -23,21 +30,26 @@ func process_movement() -> void:
 	else:
 		#update_animation("idle", facing)
 		print("play idle anim")
-		
+
 func update_animation(prefix: String, dir: Vector2) -> void:
 	var next_anim: String
 	var next_flip_h: bool = false
 	
+	#checks if ur moving horizontally or vertically
 	if abs(dir.x) > abs(dir.y):
+		#if sideways then animation = side
 		next_flip_h = dir.x <0.0
 		next_anim = prefix + "_side"
 	else:
+		#if not sisdeways then animation up or down (depends on y coords + or -)
 		next_flip_h = false
 		if dir.y < 0.0:
 			anim.play(prefix + "_up")
 		else:
 			anim.play(prefix + "_down")
+	#updates horizontal movement mirroring
 	anim.flip_h = next_flip_h
-	
+	#checks if the current is animation is the same as the one thats going to be played
+	#doenst play if they match (entire point of the update)
 	if anim.animation != next_anim or not anim.is_playing():
 		anim.play(next_anim)

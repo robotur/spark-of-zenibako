@@ -4,6 +4,8 @@ extends CharacterBody2D
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
 @onready var held_sprite: Sprite2D = $HeldSprite
+@export var pickup_scene: PackedScene
+@export var drop_distance: float = 30.0
 
 var held_item: String = ""
 
@@ -14,7 +16,9 @@ func pick_up_item(item_id: String, item_texture = Texture2D) -> void:
 
 func clear_held_item() -> void:
 	held_item = ""
-	held_sprite.texture
+	if held_sprite != null:
+		held_sprite.texture = null
+		held_sprite.visible = false
 
 var facing: Vector2 = Vector2.DOWN
 var can_move: bool = true
@@ -43,6 +47,26 @@ func process_movement() -> void:
 	else:
 		#update_animation("idle", facing)
 		print("play idle anim")
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not can_move:
+		return
+	if event.is_action_pressed("drop") and held_item != "":
+		get_viewport().set_input_as_handled()
+		drop_item()
+		
+func drop_item() -> void:
+	if pickup_scene == null or held_item == "":
+		return
+	var item := pickup_scene.instantiate()
+	item.item_id = held_item
+	item.global_position = global_position + facing.normalized() * drop_distance
+	get_parent().add_child(item)
+	
+	if item.has_node("Sprite2D") and held_sprite.texture != null:
+		item.get_node("Sprite2D").texture = held_sprite.texture
+		
+	clear_held_item()
 
 func update_animation(prefix: String, dir: Vector2) -> void:
 	var next_anim: String

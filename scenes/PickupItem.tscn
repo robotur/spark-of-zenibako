@@ -1,11 +1,7 @@
 [gd_scene format=3 uid="uid://rtgylumxjaic"]
 
 [ext_resource type="Script" uid="uid://brc5td6txdlp0" path="res://scripts/PickupItem.gd" id="1_ffuom"]
-
-[sub_resource type="Gradient" id="Gradient_ffuom"]
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_30k61"]
-gradient = SubResource("Gradient_ffuom")
+[ext_resource type="Texture2D" uid="uid://crajlf78q0jkp" path="res://assets/images/items/New Piskel.png" id="2_30k61"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
 
@@ -13,9 +9,8 @@ gradient = SubResource("Gradient_ffuom")
 script = ExtResource("1_ffuom")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1256143066]
-position = Vector2(-3.8146973e-06, 0)
-scale = Vector2(0.078124985, 20)
-texture = SubResource("GradientTexture1D_30k61")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_30k61")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=582591936]
 shape = SubResource("RectangleShape2D_1vivr")

@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://47vmlsnup2ri" path="res://assets/images/tile/Plant SpriteSheet.png" id="2_gldc4"]
 [ext_resource type="Texture2D" uid="uid://dg6trqlhkcnhe" path="res://assets/images/tile/House 1.png" id="3_0cso3"]
 [ext_resource type="PackedScene" uid="uid://usdc7kmk2grr" path="res://scenes/npc.tscn" id="4_0cso3"]
+[ext_resource type="PackedScene" uid="uid://rtgylumxjaic" path="res://scenes/PickupItem.tscn" id="5_2klcf"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_paxxb"]
 texture = ExtResource("1_4xfga")
@@ -348,3 +349,6 @@ tile_set = SubResource("TileSet_qlg0r")
 
 [node name="StaticBody2D" parent="." unique_id=288020258 instance=ExtResource("4_0cso3")]
 position = Vector2(165, 105)
+
+[node name="Area2D" parent="." unique_id=1889846302 instance=ExtResource("5_2klcf")]
+position = Vector2(-38, 150)

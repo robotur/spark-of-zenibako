@@ -3,6 +3,19 @@ extends CharacterBody2D
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
+@onready var held_sprite: Sprite2D = $HeldSprite
+
+var held_item: String = ""
+
+func pick_up_item(item_id: String, item_texture = Texture2D) -> void:
+	held_item = item_id
+	held_sprite.texture = item_texture
+	held_sprite.visible = true
+
+func clear_held_item() -> void:
+	held_item = ""
+	held_sprite.texture
+
 var facing: Vector2 = Vector2.DOWN
 var can_move: bool = true
 #this line runs the godot-specific functions

@@ -5,6 +5,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
 
 [node name="DropZone" type="Area2D" unique_id=1572410878]
+collision_layer = 2
 script = ExtResource("1_vrmlu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=851144960]

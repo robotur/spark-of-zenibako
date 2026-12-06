@@ -6,6 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
 
 [node name="Area2D" type="Area2D" unique_id=1889846302]
+collision_layer = 3
 script = ExtResource("1_ffuom")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1256143066]

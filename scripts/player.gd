@@ -46,7 +46,7 @@ func process_movement() -> void:
 		update_animation("test", direction)
 	else:
 		#update_animation("idle", facing)
-		print("play idle anim")
+		pass
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not can_move:
@@ -58,9 +58,12 @@ func _unhandled_input(event: InputEvent) -> void:
 func drop_item() -> void:
 	if pickup_scene == null or held_item == "":
 		return
+	var target_pos := global_position + facing.normalized() * drop_distance
+	var spawn_pos := target_pos if not _is_position_blocked(target_pos) else global_position
+	
 	var item := pickup_scene.instantiate()
 	item.item_id = held_item
-	item.global_position = global_position + facing.normalized() * drop_distance
+	item.global_position = spawn_pos
 	get_parent().add_child(item)
 	
 	if item.has_node("Sprite2D") and held_sprite.texture != null:
@@ -68,6 +71,25 @@ func drop_item() -> void:
 		
 	clear_held_item()
 
+func _is_position_blocked(pos: Vector2) -> bool:
+	var space_state := get_world_2d().direct_space_state
+	if space_state == null:
+		return false
+		
+	var query := PhysicsPointQueryParameters2D.new()
+	query.position = pos
+	query.collide_with_areas = true
+	query.collide_with_bodies = true
+	
+	var hits := space_state.intersect_point(query, 4)
+	for hit in hits:
+		var collider: Object = hit.get("collider")
+		if collider != null and collider != self:
+			return true
+	
+	return false
+	
+	
 func update_animation(prefix: String, dir: Vector2) -> void:
 	var next_anim: String
 	var next_flip_h: bool = false

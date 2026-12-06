@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://1l7hl0k2w07k"]
+
+[ext_resource type="Script" uid="uid://cr8u4ev8n43r3" path="res://scripts/drop_zone.gd" id="1_vrmlu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
+
+[node name="DropZone" type="Area2D" unique_id=1572410878]
+script = ExtResource("1_vrmlu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=851144960]
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_1vivr")

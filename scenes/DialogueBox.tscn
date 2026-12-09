@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" uid="uid://c1m8easoye8rw" path="res://scripts/dialogue_box.gd" id="1_r2og1"]
 
+[sub_resource type="Gradient" id="Gradient_r2og1"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_pbjou"]
+gradient = SubResource("Gradient_r2og1")
+
 [node name="CanvasLayer" type="CanvasLayer" unique_id=1302020351]
 script = ExtResource("1_r2og1")
 
@@ -27,6 +32,11 @@ theme_override_constants/margin_bottom = 16
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1893663082]
 layout_mode = 2
 
+[node name="Sprite2D" type="Sprite2D" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1199047034]
+position = Vector2(916, 100)
+scale = Vector2(3, 3)
+texture = SubResource("GradientTexture2D_pbjou")
+
 [node name="NameLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1362191729]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
@@ -37,3 +47,19 @@ custom_minimum_size = Vector2(1116, 168)
 layout_mode = 2
 text = "npc text test"
 autowrap_mode = 2
+
+[node name="Button" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/TextLabel" unique_id=19642649]
+layout_mode = 0
+offset_left = 470.0
+offset_top = 110.0
+offset_right = 570.0
+offset_bottom = 160.0
+text = "Yes"
+
+[node name="Button2" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/TextLabel" unique_id=367341439]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 110.0
+offset_right = 448.0
+offset_bottom = 160.0
+text = "I'll think about it..."

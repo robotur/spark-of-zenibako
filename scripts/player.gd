@@ -28,7 +28,6 @@ func _physics_process(delta: float) -> void:
 	
 	if not can_move:
 		velocity = Vector2.ZERO
-		print("updated anim to Idle bc ur talking to npc. fix later")
 		 #update_animation("idle", facing)
 		return
 	
@@ -78,6 +77,7 @@ func _is_position_blocked(pos: Vector2) -> bool:
 		
 	var query := PhysicsPointQueryParameters2D.new()
 	query.position = pos
+	query.collision_mask = 1
 	query.collide_with_areas = true
 	query.collide_with_bodies = true
 	
@@ -85,6 +85,7 @@ func _is_position_blocked(pos: Vector2) -> bool:
 	for hit in hits:
 		var collider: Object = hit.get("collider")
 		if collider != null and collider != self:
+			print("Blocked by: ", collider, " | name: ", collider.name if collider is Node else "")
 			return true
 	
 	return false

@@ -6,6 +6,7 @@ signal item_dropped_in_zone(item_id: String, item_node: Area2D)
 @export var accepted_items: Array[String] = [] #empty = any item
 @export var consume_item: bool = false #true = item disappears after drop
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	area_entered.connect(_on_area_entered)

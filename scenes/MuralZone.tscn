@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://i5x802dkcm3w"]
+
+[ext_resource type="Script" uid="uid://clsccn5lrx5bd" path="res://scripts/mural_zone.gd" id="1_qgxfj"]
+[ext_resource type="PackedScene" uid="uid://oblarkyjr3eb" path="res://scenes/MuralViewer.tscn" id="2_ipgkf"]
+
+[sub_resource type="Gradient" id="Gradient_080kw"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_huirj"]
+gradient = SubResource("Gradient_080kw")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8yn21"]
+
+[node name="MuralZone" type="Area2D" unique_id=1453171800]
+collision_layer = 2
+script = ExtResource("1_qgxfj")
+mural_texture = SubResource("GradientTexture2D_huirj")
+viewer_scene = ExtResource("2_ipgkf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=521259350]
+scale = Vector2(2.5, 2)
+shape = SubResource("RectangleShape2D_8yn21")

@@ -58,7 +58,9 @@ offset = Vector2(-1, -1)
 shape = SubResource("RectangleShape2D_nh2m4")
 
 [node name="InteractArea" type="Area2D" parent="." unique_id=8208245]
+collision_layer = 2
 script = ExtResource("2_abqhh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" unique_id=544906640]
+scale = Vector2(1.5, 1.5)
 shape = SubResource("RectangleShape2D_1vivr")

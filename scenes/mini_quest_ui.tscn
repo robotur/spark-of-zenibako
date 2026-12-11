@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cna8cytrslykn"]
+
+[ext_resource type="Script" uid="uid://cdk3sm17ogrgc" path="res://scripts/mini_quest_ui.gd" id="1_itxva"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=2122130365]
+script = ExtResource("1_itxva")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1268176581]
+custom_minimum_size = Vector2(200, 150)
+offset_top = 119.0
+offset_right = 354.0
+offset_bottom = 269.0
+color = Color(0, 0, 0, 0.3529412)
+
+[node name="Label" type="Label" parent="ColorRect" unique_id=314504366]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "questblud"

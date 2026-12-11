@@ -3,6 +3,13 @@ extends Area2D
 @export var speaker_name: String = "Villager"
 @export var question_line: int = 2
 
+@export var quest_id: String = ""
+@export var quest_title: String = ""
+@export var required_item_id: String = ""
+
+
+@export var completed_lines: Array[String] = ["Thanks for helping me."]
+
 @export_multiline var dialogue_lines: Array[String] = [
 	"Hey! I need help carrying this canvas up to my easel please...",
 	"It's over there by the house.",
@@ -33,13 +40,49 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func interact(player: Node) -> void:
 	player.can_move = false
-	DialogueBox.choice_selected.connect(_on_choice_selected, CONNECT_ONE_SHOT)
+	#quest id check here
+	if quest_id != "" and QuestManager.has_active_quest(quest_id) and _player_is_holding(player, required_item_id):
+		_consume_held_item(player)
+		QuestManager.complete_quest(quest_id)
+		DialogueBox.start_dialogue(speaker_name, completed_lines, -1)
+		await DialogueBox.dialogue_finished
+		player.can_move = true
+		return
+	#if quest_id != "" and not QuestManager.quests.has(quest_id) and question_line >= 0:
+		#DialogueBox.choice_selected.connect(_on_choice_selected, CONNECT_ONE_SHOT)
+	
+	if question_line >= 0 and not QuestManager.quests.has(quest_id):
+		if not DialogueBox.choice_selected.is_connected(_on_choice_selected):
+			DialogueBox.choice_selected.connect(_on_choice_selected, CONNECT_ONE_SHOT)
+		
 	DialogueBox.start_dialogue(speaker_name, dialogue_lines, question_line)
 	await DialogueBox.dialogue_finished
 	player.can_move = true
 	
+func _consume_held_item(player: Node) -> void:
+	if "held_item_id" in player:
+		player.held_item_id = ""
+	if "held_item" in player:
+		player.held_item = null
+		
+func _player_is_holding(player: Node, item_id: String) -> bool:
+	if  item_id == "":
+		return false
+	if "held_item_id" in player and player.held_item_id != "":
+		return player.held_item_id == item_id
+	if "held_item_id" in player and player.held_item != null:
+		return player.held_item.get("item_id") == item_id
+	return false
+	
+	
 func _on_choice_selected(accepted:bool) -> void:
+	print("choice selected fired")
 	if accepted:
 		print("user accepted quest")
+		if quest_id != "":
+			QuestManager.start_quest(quest_id, quest_title, required_item_id)
+		else:
+			push_warning("npc quest_id is empty")
+			print("npc quest_id is empty")
 	else:
 		print("user rejected quest")

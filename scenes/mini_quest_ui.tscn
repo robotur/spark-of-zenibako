@@ -6,6 +6,7 @@
 script = ExtResource("1_itxva")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1268176581]
+visible = false
 custom_minimum_size = Vector2(200, 150)
 offset_top = 119.0
 offset_right = 354.0

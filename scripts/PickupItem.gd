@@ -26,6 +26,9 @@ func _on_body_exited(body: Node2D) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if player_in_range == null or not player_in_range.can_move:
 		return
+		
+	print("required: "+item_id)
+	
 	if event.is_action_pressed("interact"):
 		if player_in_range.held_item != "":
 			return

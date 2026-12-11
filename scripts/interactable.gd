@@ -3,6 +3,8 @@ extends Area2D
 @export var speaker_name: String = "Villager"
 @export var question_line: int = 2
 
+
+@export var in_progress_lines: Array[String] = ["Did you carry the canvas yet?"]
 @export var quest_id: String = ""
 @export var quest_title: String = ""
 @export var required_item_id: String = ""
@@ -39,8 +41,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		interact(player_in_range)
 
 func interact(player: Node) -> void:
+	print("id: ", quest_id, " // active = ", QuestManager.has_active_quest(quest_id), "required: "+ required_item_id+ " // held = ", player.get("held_item"))
 	player.can_move = false
 	#quest id check here
+	#quest active and player holding item (success)
 	if quest_id != "" and QuestManager.has_active_quest(quest_id) and _player_is_holding(player, required_item_id):
 		_consume_held_item(player)
 		QuestManager.complete_quest(quest_id)
@@ -50,28 +54,32 @@ func interact(player: Node) -> void:
 		return
 	#if quest_id != "" and not QuestManager.quests.has(quest_id) and question_line >= 0:
 		#DialogueBox.choice_selected.connect(_on_choice_selected, CONNECT_ONE_SHOT)
+		
+	#quest active but player doesnt have item yet (reminder)
+	if quest_id != "" and QuestManager.has_active_quest(quest_id):
+		DialogueBox.start_dialogue(speaker_name, in_progress_lines, -1)
+		await DialogueBox.dialogue_finished
+		player.can_move = true
+		return
 	
+	#quest not started yet (first time talking/normal dialogue)
 	if question_line >= 0 and not QuestManager.quests.has(quest_id):
 		if not DialogueBox.choice_selected.is_connected(_on_choice_selected):
 			DialogueBox.choice_selected.connect(_on_choice_selected, CONNECT_ONE_SHOT)
-		
+
 	DialogueBox.start_dialogue(speaker_name, dialogue_lines, question_line)
 	await DialogueBox.dialogue_finished
 	player.can_move = true
 	
 func _consume_held_item(player: Node) -> void:
 	if "held_item_id" in player:
-		player.held_item_id = ""
-	if "held_item" in player:
-		player.held_item = null
+		player.held_item = ""
 		
 func _player_is_holding(player: Node, item_id: String) -> bool:
-	if  item_id == "":
+	if  item_id.strip_edges() == "" or player == null:
 		return false
-	if "held_item_id" in player and player.held_item_id != "":
-		return player.held_item_id == item_id
-	if "held_item_id" in player and player.held_item != null:
-		return player.held_item.get("item_id") == item_id
+	if "held_item" in player:
+		return str(player.held_item).strip_edges() == item_id.strip_edges()
 	return false
 	
 	

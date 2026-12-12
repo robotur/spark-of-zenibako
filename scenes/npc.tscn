@@ -36,7 +36,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"raccoon_npc_idle_left",
-"speed": 2.0
+"speed": 4.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nh2m4"]

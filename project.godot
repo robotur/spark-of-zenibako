@@ -15,10 +15,15 @@ run/main_scene="uid://beeq20l5p6ek5"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://vuiqycwo4syk"
+
 [autoload]
 
 DialogueBox="*uid://rsksfakmm65b"
 QuestManager="*uid://cjx3x2aimyamk"
+MusicPlayer="*uid://caryxt62vgbqk"
 
 [display]
 

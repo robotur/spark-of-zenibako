@@ -69,5 +69,5 @@ shape = SubResource("RectangleShape2D_1vivr")
 
 [node name="FootstepsPlayer" type="AudioStreamPlayer2D" parent="." unique_id=777557495]
 stream = SubResource("AudioStreamRandomizer_j3pel")
-volume_db = -38.0
+volume_db = -10.0
 bus = &"SFX"

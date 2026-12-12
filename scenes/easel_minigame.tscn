@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://bad7v7dkeo3xa"]
+
+[sub_resource type="Theme" id="Theme_pbjou"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xn7wm"]
+bg_color = Color(0.40560916, 0.27710178, 0.2052471, 1)
+
+[node name="EaselMinigame" type="CanvasLayer" unique_id=303794686]
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=849743170]
+anchors_preset = -1
+anchor_left = 0.4
+anchor_top = 0.5
+anchor_right = 0.4
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -164.0
+offset_bottom = 168.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_pbjou")
+theme_override_styles/panel = SubResource("StyleBoxFlat_xn7wm")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=117295700]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer" unique_id=630238530]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="track" type="Control" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1955654623]
+custom_minimum_size = Vector2(32, 220)
+layout_mode = 2
+
+[node name="trackbg" type="ColorRect" parent="PanelContainer/MarginContainer/HBoxContainer/track" unique_id=1012687362]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12314827, 0.050890043, 0.022708166, 1)
+
+[node name="green" type="ColorRect" parent="PanelContainer/MarginContainer/HBoxContainer/track" unique_id=1744738705]
+custom_minimum_size = Vector2(32, 30)
+layout_mode = 0
+offset_top = 92.0
+offset_right = 32.0
+offset_bottom = 122.0
+color = Color(0.30013084, 0.79086316, 1.1551381e-06, 1)
+
+[node name="bar" type="ColorRect" parent="PanelContainer/MarginContainer/HBoxContainer/track" unique_id=1977375485]
+custom_minimum_size = Vector2(32, 4)
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 4.0
+color = Color(0.19088727, 0.08340571, 0.4291584, 1)
+
+[node name="ProgressBar" type="ProgressBar" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=444476016]
+custom_minimum_size = Vector2(24, 300)
+layout_mode = 2
+fill_mode = 3
+show_percentage = false
+
+[node name="PanelContainer2" type="PanelContainer" parent="." unique_id=661184341]
+custom_minimum_size = Vector2(232, 252)
+anchors_preset = -1
+anchor_left = 0.4
+anchor_top = 0.5
+anchor_right = 0.4
+anchor_bottom = 0.5
+offset_left = 0.19998169
+offset_top = -164.0
+offset_right = 451.19998
+offset_bottom = 165.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_pbjou")
+theme_override_styles/panel = SubResource("StyleBoxFlat_xn7wm")

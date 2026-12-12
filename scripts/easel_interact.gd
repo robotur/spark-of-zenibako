@@ -1,0 +1,50 @@
+extends Area2D
+
+@export var easel_minigame: CanvasLayer
+@export var player: CharacterBody2D
+@export var required_item_id: String = "canvas"
+@export var quest_id: String = "canvas_quest"
+
+var player_in_range: CharacterBody2D = null
+var _completed: bool = false
+
+func _ready() -> void:
+	body_entered.connect(_on_body_entered)
+	body_exited.connect(_on_body_exited)
+	
+func _on_body_entered(body: Node2D) -> void:
+	if body is CharacterBody2D:
+		player_in_range = body
+
+func _on_body_exited(body: Node2D) -> void:
+	if body == player_in_range:
+		player_in_range = null
+		
+func _unhandled_input(event: InputEvent) -> void:
+	if not player_in_range or _completed:
+		return
+	if easel_minigame == null or easel_minigame.visible:
+		return
+	if event.is_action_pressed("interact"):
+		#check if player is holding the canvas
+		if required_item_id != "" and "held_item_id" in player and player.held_item_id != required_item_id:
+			print("needed item: ", required_item_id)
+			return
+			
+		get_viewport().set_input_as_handled()
+		player.set_physics_process(false)
+		easel_minigame.minigame_finished.connect(_on_minigame_finished, CONNECT_ONE_SHOT)
+		easel_minigame.start()
+		
+func _on_minigame_finished(success: bool) -> void:
+	player.set_physics_process(true)
+	if success:
+		_completed = true
+		print("canvas placed successfully")
+		#remvoe item from playerss hands
+		if player_in_range != null:
+			player_in_range.clear_held_item()
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass

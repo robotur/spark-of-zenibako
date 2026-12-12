@@ -3,7 +3,6 @@ extends Area2D
 @export var speaker_name: String = "Villager"
 @export var question_line: int = 2
 
-
 @export var in_progress_lines: Array[String] = ["Did you carry the canvas yet?"]
 @export var quest_id: String = ""
 @export var quest_title: String = ""
@@ -84,12 +83,14 @@ func interact(player: Node) -> void:
 	if quest_id != "" and QuestManager.has_active_quest(quest_id) and _player_is_holding(player, required_item_id):
 		_consume_held_item(player)
 		QuestManager.complete_quest(quest_id)
+		DialogueBox.quest_complete_sfx.play()
 		DialogueBox.start_dialogue(speaker_name, completed_lines, -1)
 		await DialogueBox.dialogue_finished
 		player.can_move = true
 		return
 	#if quest_id != "" and not QuestManager.quests.has(quest_id) and question_line >= 0:
 		#DialogueBox.choice_selected.connect(_on_choice_selected, CONNECT_ONE_SHOT)
+		
 		
 	#quest active but player doesnt have item yet (reminder)
 	if quest_id != "" and QuestManager.has_active_quest(quest_id):

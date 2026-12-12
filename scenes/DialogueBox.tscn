@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://rsksfakmm65b"]
 
 [ext_resource type="Script" uid="uid://c1m8easoye8rw" path="res://scripts/dialogue_box.gd" id="1_r2og1"]
+[ext_resource type="AudioStream" uid="uid://gwp566rqc71h" path="res://assets/sounds/sfx/882275__qvantor__cartoon-boink.ogg" id="2_giuoe"]
+[ext_resource type="AudioStream" uid="uid://dopou08iwieeb" path="res://assets/sounds/sfx/accept/quick/1.ogg" id="3_nwuxu"]
+[ext_resource type="AudioStream" uid="uid://dej7xvwl3sdq3" path="res://assets/sounds/sfx/accept/reverbed/3.ogg" id="3_pe8jb"]
 
 [sub_resource type="Gradient" id="Gradient_r2og1"]
 
@@ -63,3 +66,16 @@ offset_top = 110.0
 offset_right = 448.0
 offset_bottom = 160.0
 text = "I'll think about it..."
+
+[node name="VoicePlayer" type="AudioStreamPlayer" parent="." unique_id=1391973842]
+stream = ExtResource("2_giuoe")
+volume_db = -10.0
+bus = &"SFX"
+
+[node name="QuestAccept" type="AudioStreamPlayer" parent="." unique_id=1322377922]
+stream = ExtResource("3_nwuxu")
+bus = &"SFX"
+
+[node name="QuestComplete" type="AudioStreamPlayer" parent="." unique_id=1699452195]
+stream = ExtResource("3_pe8jb")
+bus = &"SFX"

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://caryxt62vgbqk"]
+
+[ext_resource type="AudioStream" uid="uid://cc8srcvcpgxn4" path="res://assets/sounds/music/music.ogg" id="1_yvkaf"]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" unique_id=2062855815]
+stream = ExtResource("1_yvkaf")
+bus = &"Music"

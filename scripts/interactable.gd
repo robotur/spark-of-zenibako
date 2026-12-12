@@ -18,6 +18,18 @@ extends Area2D
 	"Can you help?"
 ]
 
+const ambient_lines: Array[String] = [
+	"The weather is nice today!",
+	"The sky is beautiful today.",
+	"The sun is really warm today, Lovely!",
+	"I heard small talk is really good for people.",
+	"You look great today!",
+	"It's quiet out here today. Kinda nice.",
+	"I love the atmosphere here.",
+	"The birds sound so nice today!"
+]
+
+@export var after_complete_lines: Array[String] = []
 
 var player_in_range: CharacterBody2D = null
 
@@ -40,9 +52,33 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		interact(player_in_range)
 
+	
+func _has_no_quest_config() -> bool:
+	return quest_id.strip_edges() == "" and quest_title.strip_edges() == "" and required_item_id.strip_edges() == ""
+
+func _pick_ambient_line() -> Array[String]:
+	#pick random npc small talk line
+	if not after_complete_lines.is_empty():
+		return[after_complete_lines.pick_random()]
+	return[ambient_lines.pick_random()]
+
 func interact(player: Node) -> void:
 	print("id: ", quest_id, " // active = ", QuestManager.has_active_quest(quest_id), "required: "+ required_item_id+ " // held = ", player.get("held_item"))
 	player.can_move = false
+	
+	if _has_no_quest_config():
+		DialogueBox.start_dialogue(speaker_name, _pick_ambient_line(), -1)
+		await DialogueBox.dialogue_finished
+		player.can_move = true
+		return
+	
+	#quest already completed (ambient dialogue)
+	if quest_id != "" and QuestManager.is_quest_completed(quest_id):
+		DialogueBox.start_dialogue(speaker_name, _pick_ambient_line(), -1)
+		await DialogueBox.dialogue_finished
+		player.can_move = true
+		return
+	
 	#quest id check here
 	#quest active and player holding item (success)
 	if quest_id != "" and QuestManager.has_active_quest(quest_id) and _player_is_holding(player, required_item_id):
@@ -70,9 +106,13 @@ func interact(player: Node) -> void:
 	DialogueBox.start_dialogue(speaker_name, dialogue_lines, question_line)
 	await DialogueBox.dialogue_finished
 	player.can_move = true
-	
+
+
 func _consume_held_item(player: Node) -> void:
-	if "held_item_id" in player:
+	print("consume called on: ", player, "/ held_sprite: ", player.get("held_sprite"))
+	if player.has_method("clear_held_item"):
+		player.clear_held_item()
+	elif "held_item" in player:
 		player.held_item = ""
 		
 func _player_is_holding(player: Node, item_id: String) -> bool:

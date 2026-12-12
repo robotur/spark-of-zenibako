@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://gaxpdogi1lou"]
+
+[ext_resource type="Script" uid="uid://dj21ehoacljy" path="res://scripts/pointer.gd" id="1_0hk4w"]
+[ext_resource type="Texture2D" uid="uid://jxronwwsulxi" path="res://assets/images/ui/pointer.png" id="1_6s21t"]
+
+[node name="Control" type="Control" unique_id=83485322]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0hk4w")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1780015034]
+texture = ExtResource("1_6s21t")

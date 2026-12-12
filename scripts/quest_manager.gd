@@ -46,6 +46,8 @@ func get_active_quests() -> Array[Dictionary]:
 			
 	return list
 
+func is_quest_completed(quest_id: String) -> bool:
+	return quests.has(quest_id) and quests[quest_id]["completed"] == true
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

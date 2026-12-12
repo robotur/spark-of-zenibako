@@ -7,14 +7,19 @@ extends CharacterBody2D
 @export var pickup_scene: PackedScene
 @export var drop_distance: float = 30.0
 
+@onready var footstep_player: AudioStreamPlayer2D = $FootstepsPlayer
+@export var step_interval: float = 0.30
+var _step_timer: float = 0.0
+
 var held_item: String = ""
 
-func pick_up_item(item_id: String, item_texture = Texture2D) -> void:
+func pick_up_item(item_id: String, item_texture: Texture2D) -> void:
 	held_item = item_id
 	held_sprite.texture = item_texture
 	held_sprite.visible = true
 
 func clear_held_item() -> void:
+	print("clear held item run; before held_item", held_item, "/ sprite = ", held_sprite)
 	held_item = ""
 	if held_sprite != null:
 		held_sprite.texture = null
@@ -25,6 +30,21 @@ var can_move: bool = true
 #this line runs the godot-specific functions
 #to make the player move
 func _physics_process(delta: float) -> void:
+	#footsteps sfx stuff
+	var panner: = AudioServer.get_bus_effect(AudioServer.get_bus_index("SFX"), 0) as AudioEffectPanner
+	if can_move and velocity.length() > 1.0:
+		_step_timer -= delta
+		if _step_timer <= 0.0:
+			_step_timer = step_interval
+			#footstep player and pitch randomizer so steps sound varied
+			if footstep_player != null and footstep_player.stream != null:
+				footstep_player.pitch_scale = randf_range(0.9, 1.1)
+				footstep_player.play()
+				
+				
+
+	else:
+		_step_timer = 0.0
 	
 	if not can_move:
 		velocity = Vector2.ZERO

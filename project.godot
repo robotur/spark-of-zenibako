@@ -24,6 +24,7 @@ buses/default_bus_layout="uid://vuiqycwo4syk"
 DialogueBox="*uid://rsksfakmm65b"
 QuestManager="*uid://cjx3x2aimyamk"
 MusicPlayer="*uid://caryxt62vgbqk"
+CanvasquestStatus="*uid://c2nv5mjh63e84"
 
 [display]
 

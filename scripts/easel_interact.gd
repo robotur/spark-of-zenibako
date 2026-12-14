@@ -37,13 +37,24 @@ func _unhandled_input(event: InputEvent) -> void:
 		easel_minigame.start()
 		
 func _on_minigame_finished(success: bool) -> void:
+	var active_player: CharacterBody2D = player_in_range if player_in_range != null else player
+	if active_player != null:
+		active_player.set_physics_process(true)
+		
+	if success:
+		_completed = true
+		print("canvas placed, talk to npc")
+		if active_player != null:
+			active_player.clear_held_item()
+		CanvasquestStatus.on_easel_completed()
 	player.set_physics_process(true)
 	if success:
 		_completed = true
 		print("canvas placed successfully")
-		#remvoe item from playerss hands
+		CanvasquestStatus.on_easel_completed()
 		if player_in_range != null:
 			player_in_range.clear_held_item()
+			print("supposed to clear item rn")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

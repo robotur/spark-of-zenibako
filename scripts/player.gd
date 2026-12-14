@@ -17,6 +17,7 @@ func pick_up_item(item_id: String, item_texture: Texture2D) -> void:
 	held_item = item_id
 	held_sprite.texture = item_texture
 	held_sprite.visible = true
+	CanvasquestStatus.on_item_pickup(item_id)
 
 func clear_held_item() -> void:
 	print("clear held item run; before held_item", held_item, "/ sprite = ", held_sprite)

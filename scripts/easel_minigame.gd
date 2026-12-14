@@ -93,7 +93,7 @@ func _finish(success: bool) -> void:
 	_active = false
 	visible = false
 	minigame_finished.emit(success)
-	DialogueBox.play_quest_complete_sfx()
+	DialogueBox.play_quest_accept_sfx()
 	
 func _pick_new_green_target() -> void:
 	var max_y := track.size.y - green_zone.size.y

@@ -31,7 +31,6 @@ var current_index: int = 0
 
 var is_active: bool = false
 
-
 func play_quest_accept_sfx() -> void:
 	if quest_accept_sfx and quest_accept_sfx.stream:
 		quest_accept_sfx.play()

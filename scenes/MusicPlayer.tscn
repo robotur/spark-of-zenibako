@@ -4,5 +4,6 @@
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" unique_id=2062855815]
 stream = ExtResource("1_yvkaf")
-volume_db = -5.887
+volume_db = -10.0
+autoplay = true
 bus = &"Music"

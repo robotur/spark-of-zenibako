@@ -68,9 +68,58 @@ func _pick_ambient_line() -> Array[String]:
 	return[ambient_lines.pick_random()]
 
 func interact(player: Node) -> void:
-	#rewrite this shit tomorrow with a clear mind
-	pass
-
+	#if you dont have a quest, npc asks question
+	#if you say no nothing happens
+	#if you say yes, quest starts & canvas status is set to FIND CANVAS.
+	#if you tak again while FIND CANVAS, npc says quest reminder.
+	#when you pick up the canvas item, the pointer moves to the canvas minigame.
+	#when you complete the minigame, canvas status is set to RETURN and the pointer moves to the npc.
+	#when you talk to the npc while the status is RETURN, the quest finishes.
+	
+	#IF THE NPC DOESNT HAVE A QUEST
+	player.can_move = false
+	if _has_no_quest_config():
+		DialogueBox.start_dialogue(speaker_name,_pick_ambient_line(),-1)
+		await DialogueBox.dialogue_finished
+		player.can_move = true
+		return #dont forget
+		
+	#quest stages:
+	#IF QUEST IS DONE already
+	if QuestManager.is_quest_completed(quest_id):
+		DialogueBox.start_dialogue(speaker_name,_pick_ambient_line(),-1)
+		await DialogueBox.dialogue_finished
+		player.can_move = true
+		
+	#IF MINIGAME IS DONE (LIKE COLLECT REWARD)
+	elif QuestManager.has_active_quest(quest_id) and CanvasquestStatus.stage == CanvasquestStatus.Stage.RETURN:
+		CanvasquestStatus.turn_in_quest()
+		DialogueBox.start_dialogue(speaker_name,completed_lines,-1)
+		DialogueBox.play_quest_complete_sfx()
+		QuestManager.complete_quest(quest_id) #!!
+		await DialogueBox.dialogue_finished
+		player.can_move = true
+		
+	#IF MINIGAME ISNT DONE AND U TALK AGAIN
+	elif QuestManager.has_active_quest(quest_id) and CanvasquestStatus.stage == CanvasquestStatus.Stage.FIND_CANVAS or CanvasquestStatus.stage == CanvasquestStatus.Stage.ON_EASEL:
+		DialogueBox.start_dialogue(speaker_name,in_progress_lines,question_line)
+		await DialogueBox.dialogue_finished
+		player.can_move = true
+	
+	#IF U DONT HAVE A QUEST
+	elif (QuestManager.has_active_quest(quest_id) == false) and CanvasquestStatus.stage != CanvasquestStatus.Stage.DONE:
+		if not DialogueBox.choice_selected.is_connected(_on_choice_selected):
+			DialogueBox.choice_selected.connect(_on_choice_selected, CONNECT_ONE_SHOT)
+			
+		DialogueBox.start_dialogue(speaker_name,dialogue_lines,question_line)
+		await DialogueBox.dialogue_finished
+		player.can_move = true
+	
+	#edge case
+	else:
+		player.can_move = true
+		
+		
 func _consume_held_item(player: Node) -> void:
 	print("consume called on: ", player, "/ held_sprite: ", player.get("held_sprite"))
 	if player.has_method("clear_held_item"):

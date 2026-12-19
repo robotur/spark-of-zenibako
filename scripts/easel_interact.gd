@@ -9,6 +9,7 @@ var player_in_range: CharacterBody2D = null
 var _completed: bool = false
 
 func _ready() -> void:
+	
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	
@@ -46,12 +47,10 @@ func _on_minigame_finished(success: bool) -> void:
 		print("canvas placed, talk to npc")
 		if active_player != null:
 			active_player.clear_held_item()
-		CanvasquestStatus.on_easel_completed()
 	player.set_physics_process(true)
 	if success:
 		_completed = true
 		print("canvas placed successfully")
-		CanvasquestStatus.on_easel_completed()
 		if player_in_range != null:
 			player_in_range.clear_held_item()
 			print("supposed to clear item rn")

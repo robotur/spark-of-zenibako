@@ -46,7 +46,7 @@ grow_vertical = 2
 color = Color(0.12314827, 0.050890043, 0.022708166, 1)
 
 [node name="green" type="ColorRect" parent="PanelContainer/MarginContainer/HBoxContainer/track" unique_id=1744738705]
-custom_minimum_size = Vector2(32, 30)
+custom_minimum_size = Vector2(32, 64)
 layout_mode = 0
 offset_top = 92.0
 offset_right = 32.0

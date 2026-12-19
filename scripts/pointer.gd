@@ -1,24 +1,60 @@
 extends Control
 
-
-@export var target: Node2D
+@export var targets: Array[Node2D] = []
 @export var edge_margin: float = 30.0
 @export var head_offset: Vector2 = Vector2(0, -20)
 
 @export var quest_id: String = ""
 
+var current_index: int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	if Engine.is_editor_hint():
+		return
+	if CanvasquestStatus != null:
+		CanvasquestStatus.pointer = self
+		CanvasquestStatus._sync_pointer()
+		
 
+func set_targets(new_targets: Array[Node2D], reset_index: bool = true) -> void:
+	targets = new_targets
+	if reset_index:
+		current_index = 0
+	
+func next_target() -> void:
+	if targets.is_empty():
+		return
+	current_index = (current_index+1) % targets.size()
+	
+func prev_target() -> void:
+	if targets.is_empty():
+		return
+	current_index = (current_index-1 + targets.size()) % targets.size()
+	
+func _get_active_target() -> Node2D:
+	if targets.is_empty():
+		return null
+	
+	var count:= targets.size()
+	for i in range(count):
+		var idx:= (current_index +i) % count
+		var nexts := targets[idx]
+		if nexts != null and is_instance_valid(nexts):
+			return nexts
+	return null
+	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if target == null or not is_instance_valid(target):
+
+	if quest_id != "" and not QuestManager.has_active_quest(quest_id):
 		visible = false
 		return
-	if quest_id != "" and not QuestManager.has_active_quest(quest_id):
+	
+	var target := _get_active_target()
+	
+	if target == null or not is_instance_valid(target):
 		visible = false
 		return
 	

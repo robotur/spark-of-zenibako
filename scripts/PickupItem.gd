@@ -12,6 +12,7 @@ var player_in_range: CharacterBody2D = null
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	
@@ -26,14 +27,14 @@ func _on_body_exited(body: Node2D) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if player_in_range == null or not player_in_range.can_move:
 		return
-		
-	print("required: "+item_id)
 	
 	if event.is_action_pressed("interact"):
 		if player_in_range.held_item != "":
 			return
 		get_viewport().set_input_as_handled()
 		player_in_range.pick_up_item(item_id, sprite.texture)
+		print("item picked up !")
+		print("stage: ",CanvasquestStatus.stage)
 		queue_free()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -7,12 +7,12 @@ extends Area2D
 @export var npc_node: Node2D
 @export var easel_node: Node2D
 @export var canvas_node: Node2D
+@export var item_node: Node2D
 
 @export var in_progress_lines: Array[String] = ["Did you carry the canvas yet?"]
 @export var quest_id: String = ""
 @export var quest_title: String = ""
 @export var required_item_id: String = ""
-
 
 @export var completed_lines: Array[String] = ["Thanks for helping me."]
 
@@ -33,6 +33,8 @@ const ambient_lines: Array[String] = [
 	"The birds sound so nice today!"
 ]
 
+
+
 @export var after_complete_lines: Array[String] = []
 
 var player_in_range: CharacterBody2D = null
@@ -40,7 +42,7 @@ var player_in_range: CharacterBody2D = null
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
-	CanvasquestStatus.setup(pointer, npc_node if npc_node != null else self, easel_node)
+	CanvasquestStatus.setup(pointer, npc_node, easel_node, item_node)
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D:
@@ -90,6 +92,7 @@ func interact(player: Node) -> void:
 		DialogueBox.start_dialogue(speaker_name,_pick_ambient_line(),-1)
 		await DialogueBox.dialogue_finished
 		player.can_move = true
+		return
 		
 	#IF MINIGAME IS DONE (LIKE COLLECT REWARD)
 	elif QuestManager.has_active_quest(quest_id) and CanvasquestStatus.stage == CanvasquestStatus.Stage.RETURN:
@@ -97,11 +100,12 @@ func interact(player: Node) -> void:
 		DialogueBox.start_dialogue(speaker_name,completed_lines,-1)
 		DialogueBox.play_quest_complete_sfx()
 		QuestManager.complete_quest(quest_id) #!!
+		CanvasquestStatus._sync_pointer()
 		await DialogueBox.dialogue_finished
 		player.can_move = true
 		
 	#IF MINIGAME ISNT DONE AND U TALK AGAIN
-	elif QuestManager.has_active_quest(quest_id) and CanvasquestStatus.stage == CanvasquestStatus.Stage.FIND_CANVAS or CanvasquestStatus.stage == CanvasquestStatus.Stage.ON_EASEL:
+	elif QuestManager.has_active_quest(quest_id) and CanvasquestStatus.stage in [CanvasquestStatus.Stage.FIND_CANVAS, CanvasquestStatus.Stage.ON_EASEL]:
 		DialogueBox.start_dialogue(speaker_name,in_progress_lines,question_line)
 		await DialogueBox.dialogue_finished
 		player.can_move = true
@@ -110,11 +114,10 @@ func interact(player: Node) -> void:
 	elif (QuestManager.has_active_quest(quest_id) == false) and CanvasquestStatus.stage != CanvasquestStatus.Stage.DONE:
 		if not DialogueBox.choice_selected.is_connected(_on_choice_selected):
 			DialogueBox.choice_selected.connect(_on_choice_selected, CONNECT_ONE_SHOT)
-			
+		
 		DialogueBox.start_dialogue(speaker_name,dialogue_lines,question_line)
 		await DialogueBox.dialogue_finished
 		player.can_move = true
-	
 	#edge case
 	else:
 		player.can_move = true
@@ -140,8 +143,9 @@ func _on_choice_selected(accepted:bool) -> void:
 		print("user accepted quest")
 		if quest_id != "":
 			QuestManager.start_quest(quest_id, quest_title, required_item_id)
-			print("STARTED THE FUCKING QUEST YO" ,quest_id, quest_title, required_item_id)
+			print("canvasquest status start quest" ,quest_id, quest_title, required_item_id)
 			CanvasquestStatus.start_quest()
+			
 		else:
 			push_warning("npc quest_id is empty")
 			print("npc quest_id is empty")

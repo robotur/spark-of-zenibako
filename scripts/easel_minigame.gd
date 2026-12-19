@@ -88,12 +88,17 @@ func _process(delta: float) -> void:
 		_finish(true)
 	elif progress_bar.value <= 0:
 		_finish(false)
-		
+	
 func _finish(success: bool) -> void:
+	print("_finish called success=", success)
 	_active = false
 	visible = false
 	minigame_finished.emit(success)
-	DialogueBox.play_quest_accept_sfx()
+	DialogueBox.play_quest_complete_sfx()
+	print("canvas minigame done")
+	if success:
+		DialogueBox.play_quest_complete_sfx()
+		CanvasquestStatus.on_easel_completed()
 	
 func _pick_new_green_target() -> void:
 	var max_y := track.size.y - green_zone.size.y

@@ -20,6 +20,9 @@ var easel_target: Node2D = null
 var item_target: Node2D = null
 
 func _clear_pointer() -> void:
+	if pointer == null or not is_instance_valid(pointer):
+		print("pointer null !!!!!!!!!!!!!1!@!")
+		return
 	var empty: Array[Node2D]  = []
 	pointer.set_targets(empty)
 	pointer.visible = false
@@ -36,13 +39,16 @@ func _sync_pointer() -> void:
 		_clear_pointer()
 	elif stage == Stage.RETURN:
 		print("STAGE RETURN FIRED YOOHOOO HEEYYYYYYYYYYYYYYYASJDHAKSJDHASKJDHAKJHSDKJAHDASKJDASHDKJAHDKJSDH")
-		_set_single_pointer_target(npc_target)
+		if is_instance_valid(npc_target):
+			_set_single_pointer_target(npc_target)
 		print("stage RETURN") #why is this not firing omg
 	elif stage == Stage.FIND_CANVAS:
-		_set_single_pointer_target(item_target)
+		if is_instance_valid(item_target):
+			_set_single_pointer_target(item_target)
 		print("stage FIND_CANVAS")
 	elif stage == Stage.ON_EASEL:
-		_set_single_pointer_target(easel_target)
+		if is_instance_valid(easel_target):
+			_set_single_pointer_target(easel_target)
 		print("stage ON_EASEL")
 	elif stage == Stage.DONE:
 		_clear_pointer()

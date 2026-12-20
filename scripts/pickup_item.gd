@@ -2,6 +2,8 @@ extends Area2D
 
 @export var item_id: String = "canvas"
 
+@export var quest_status: Node
+
 @export var already_holding_lines : Array[String] = [
 	"My hands are already full."
 ]
@@ -12,7 +14,6 @@ var player_in_range: CharacterBody2D = null
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	
@@ -29,13 +30,20 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	
 	if event.is_action_pressed("interact"):
-		if player_in_range.held_item != "":
-			return
-		get_viewport().set_input_as_handled()
-		player_in_range.pick_up_item(item_id, sprite.texture)
-		print("item picked up !")
-		print("stage: ",CanvasquestStatus.stage)
-		queue_free()
+		if item_id == "canvas" and CanvasquestStatus.stage != CanvasquestStatus.Stage.FIND_CANVAS:
+			print("cant pick up canvas item rn")
+			pass
+		else:
+			if player_in_range.held_item != "":
+				return
+				
+			get_viewport().set_input_as_handled()
+			player_in_range.pick_up_item(item_id, sprite.texture)
+			print("item picked up !")
+			print("stage: ",CanvasquestStatus.stage)
+			queue_free()
+			
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

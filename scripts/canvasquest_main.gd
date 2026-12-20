@@ -1,5 +1,7 @@
 extends Area2D
 
+#old interactable.gd
+
 @export var speaker_name: String = "Villager"
 @export var question_line: int = 2
 
@@ -15,6 +17,8 @@ extends Area2D
 @export var required_item_id: String = ""
 
 @export var completed_lines: Array[String] = ["Thanks for helping me."]
+
+@export var busy_lines: Array[String] = ["It seems you're busy helping someone else, come back later."]
 
 @export_multiline var dialogue_lines: Array[String] = [
 	"Hey! I need help carrying this canvas up to my easel please...",
@@ -93,6 +97,11 @@ func interact(player: Node) -> void:
 		await DialogueBox.dialogue_finished
 		player.can_move = true
 		return
+	
+	elif QuestManager.is_busy() and not QuestManager.has_active_quest(quest_id):
+		DialogueBox.start_dialogue(speaker_name, busy_lines, -1)
+		await DialogueBox.dialogue_finished
+		player.can_move = true
 		
 	#IF MINIGAME IS DONE (LIKE COLLECT REWARD)
 	elif QuestManager.has_active_quest(quest_id) and CanvasquestStatus.stage == CanvasquestStatus.Stage.RETURN:

@@ -10,10 +10,12 @@
 [ext_resource type="PackedScene" uid="uid://cna8cytrslykn" path="res://scenes/mini_quest_ui.tscn" id="8_jh32y"]
 [ext_resource type="PackedScene" uid="uid://gaxpdogi1lou" path="res://scenes/pointer.tscn" id="9_be0no"]
 [ext_resource type="Script" uid="uid://cc8hq3v7oexc" path="res://scripts/easel_interact.gd" id="10_blm8a"]
+[ext_resource type="Script" uid="uid://diswfu03udw7y" path="res://scripts/brushquest_main.gd" id="10_c00ee"]
 [ext_resource type="Script" uid="uid://edq6pba3kpku" path="res://scripts/useless_npc.gd" id="10_n1psn"]
 [ext_resource type="PackedScene" uid="uid://bad7v7dkeo3xa" path="res://scenes/easel_minigame.tscn" id="11_mlgqr"]
 [ext_resource type="Script" uid="uid://dmpqihcrho1t8" path="res://scripts/easel_minigame.gd" id="12_gw3fx"]
 [ext_resource type="PackedScene" uid="uid://bnm3h6x6wg08n" path="res://scenes/player.tscn" id="12_wslke"]
+[ext_resource type="Script" uid="uid://b1awx7t1p4wh1" path="res://scripts/brushquest_status.gd" id="15_c00ee"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_paxxb"]
 texture = ExtResource("1_4xfga")
@@ -364,8 +366,9 @@ tile_set = SubResource("TileSet_dqkch")
 tile_map_data = PackedByteArray("AAD5/xEAAAAAAAMAAAD6/xEAAAABAAMAAAACAAwAAAAAAAMAAAADAAwAAAABAAMAAAD0/wsAAAACAAMAAAD1/wsAAAADAAMAAAAEAAUAAAACAAMAAAAFAAUAAAADAAMAAAAHAAgAAAAEAAAAAAAHAAkAAAAEAAEAAAAIAAkAAAAFAAEAAAD1/wUAAAAEAAAAAAD1/wYAAAAEAAEAAAD2/wYAAAAFAAEAAAAKAAsAAAAEAAAAAAAKAAwAAAAEAAEAAAALAAwAAAAFAAEAAAAKAAkAAAAEAAAAAAAKAAoAAAAEAAEAAAALAAoAAAAFAAEAAAAIAAoAAAAEAAAAAAAIAAsAAAAEAAEAAAAJAAsAAAAFAAEAAAD1/wcAAAAGAAEAAAD2/wcAAAAHAAEAAAD3/wYAAAAGAAEAAAD4/wYAAAAHAAEAAAD5/wkAAAAGAAEAAAD6/wkAAAAHAAEAAAD4/wgAAAAGAAEAAAD5/wgAAAAHAAEAAAD2/wgAAAAGAAEAAAD3/wgAAAAHAAEAAAD+/xEAAAACAAEAAAD+/xIAAAACAAEAAAD//xEAAAADAAEAAAD//xIAAAADAAEAAAD5/w4AAAACAAAAAAD5/w8AAAACAAEAAAD6/w4AAAADAAAAAAD6/w8AAAADAAEAAAD8/xAAAAACAAEAAAD8/xEAAAACAAEAAAD9/xAAAAADAAEAAAD9/xEAAAADAAEAAAD+/xAAAAACAAAAAAD//xAAAAADAAAAAAD8/w8AAAACAAAAAAD9/w8AAAADAAAAAAD6/wAAAAACAAAAAAD6/wEAAAACAAEAAAD7/wAAAAADAAAAAAD7/wEAAAADAAEAAAACABAAAAAAAAAAAAACABEAAAAAAAEAAAADABAAAAABAAAAAAADABEAAAABAAEAAAD8/w0AAAAAAAAAAAD8/w4AAAAAAAEAAAD9/w0AAAABAAAAAAD9/w4AAAABAAEAAAD1/w4AAAAAAAAAAAD1/w8AAAAAAAEAAAD2/w4AAAABAAAAAAD2/w8AAAABAAEAAAD9/wUAAAAAAAAAAAD9/wYAAAAAAAEAAAD+/wUAAAABAAAAAAD+/wYAAAABAAEAAAADAAgAAAAEAAMAAAAEAAgAAAAFAAMAAADy/wMAAAAEAAMAAADz/wMAAAAFAAMAAAD+/wEAAQAAAAIAAAD+/wIAAQAAAAMAAAD+/wMAAQAAAAQAAAD+/wQAAQAAAAUAAAD//wAAAQABAAEAAAD//wEAAQABAAIAAAD//wIAAQABAAMAAAD//wMAAQABAAQAAAD//wQAAQABAAUAAAAAAP//AQACAAAAAAAAAAAAAQACAAEAAAAAAAEAAQACAAIAAAAAAAIAAQACAAMAAAAAAAMAAQACAAQAAAAAAAQAAQACAAUAAAABAP//AQADAAAAAAABAAAAAQADAAEAAAABAAEAAQADAAIAAAABAAIAAQADAAMAAAABAAMAAQADAAQAAAABAAQAAQADAAUAAAACAAAAAQAEAAEAAAACAAEAAQAEAAIAAAACAAIAAQAEAAMAAAACAAMAAQAEAAQAAAACAAQAAQAEAAUAAAADAAEAAQAFAAIAAAADAAIAAQAFAAMAAAADAAMAAQAFAAQAAAADAAQAAQAFAAUAAAA=")
 tile_set = SubResource("TileSet_qlg0r")
 
-[node name="item" parent="." unique_id=1889846302 instance=ExtResource("5_2klcf")]
+[node name="canvas_item" parent="." unique_id=1889846302 node_paths=PackedStringArray("quest_status") instance=ExtResource("5_2klcf")]
 position = Vector2(-38, 150)
+quest_status = NodePath("../BrushQuestStatus")
 
 [node name="DropZone" parent="." unique_id=1572410878 instance=ExtResource("6_2lpho")]
 position = Vector2(93, 61)
@@ -374,9 +377,9 @@ position = Vector2(93, 61)
 position = Vector2(-47, 58)
 mural_texture = SubResource("GradientTexture2D_mburh")
 
-[node name="CanvasLayer" parent="." unique_id=2122130365 instance=ExtResource("8_jh32y")]
+[node name="CanvasPointer" parent="." unique_id=2122130365 instance=ExtResource("8_jh32y")]
 
-[node name="Control" parent="CanvasLayer" unique_id=83485322 node_paths=PackedStringArray("targets") instance=ExtResource("9_be0no")]
+[node name="Control" parent="CanvasPointer" unique_id=83485322 node_paths=PackedStringArray("targets") instance=ExtResource("9_be0no")]
 visible = false
 anchors_preset = 0
 anchor_right = 0.0
@@ -386,9 +389,9 @@ offset_bottom = 24.0
 grow_horizontal = 1
 grow_vertical = 1
 mouse_filter = 2
-targets = [NodePath("../../Npc"), NodePath("../../Easel"), NodePath("../../item")]
+targets = [NodePath("../../Npc"), NodePath("../../Easel"), NodePath("../../canvas_item")]
 
-[node name="Sprite2D" parent="CanvasLayer/Control" index="0" unique_id=1780015034]
+[node name="Sprite2D" parent="CanvasPointer/Control" index="0" unique_id=1780015034]
 position = Vector2(16, 16)
 
 [node name="Npc" parent="." unique_id=288020258 instance=ExtResource("4_0cso3")]
@@ -396,11 +399,11 @@ position = Vector2(126, 58)
 collision_layer = 2
 
 [node name="InteractArea" parent="Npc" index="2" unique_id=8208245 node_paths=PackedStringArray("pointer", "npc_node", "easel_node", "canvas_node", "item_node")]
-pointer = NodePath("../../CanvasLayer/Control")
+pointer = NodePath("../../CanvasPointer/Control")
 npc_node = NodePath("..")
 easel_node = NodePath("../../Easel")
-canvas_node = NodePath("../../item")
-item_node = NodePath("../../item")
+canvas_node = NodePath("../../canvas_item")
+item_node = NodePath("../../canvas_item")
 quest_id = "canvas"
 quest_title = "Canvas Quest"
 required_item_id = "canvas"
@@ -429,7 +432,57 @@ script = ExtResource("12_gw3fx")
 position = Vector2(33, 113)
 scale = Vector2(2, 2)
 
-[editable path="item"]
-[editable path="CanvasLayer/Control"]
+[node name="BrushPointer" parent="." unique_id=43250154 instance=ExtResource("8_jh32y")]
+
+[node name="Control" parent="BrushPointer" unique_id=1660575206 node_paths=PackedStringArray("targets") instance=ExtResource("9_be0no")]
+visible = false
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 36.0
+offset_bottom = 36.0
+grow_horizontal = 1
+grow_vertical = 1
+mouse_filter = 2
+targets = [NodePath("../../Npc"), NodePath("../../Easel"), NodePath("../../canvas_item")]
+
+[node name="Sprite2D" parent="BrushPointer/Control" index="0" unique_id=1780015034]
+position = Vector2(16, 16)
+
+[node name="brush_item" parent="." unique_id=1213723660 node_paths=PackedStringArray("quest_status") instance=ExtResource("5_2klcf")]
+position = Vector2(40, 150)
+item_id = "brush"
+quest_status = NodePath("../BrushQuestStatus")
+
+[node name="Npc3" parent="." unique_id=655282238 instance=ExtResource("4_0cso3")]
+position = Vector2(-100, 120)
+collision_layer = 2
+
+[node name="AnimatedSprite2D" parent="Npc3" index="0" unique_id=840905731]
+animation = &"orange_cat_idle_left"
+autoplay = "orange_cat_idle_left"
+frame_progress = 0.0
+
+[node name="InteractArea" parent="Npc3" index="2" unique_id=8208245 node_paths=PackedStringArray("pointer", "npc_node", "item_node", "BrushquestStatus")]
+script = ExtResource("10_c00ee")
+pointer = NodePath("../../BrushPointer/Control")
+npc_node = NodePath("..")
+item_node = NodePath("../../brush_item")
+in_progress_lines = Array[String](["Bring my brushes back plase."])
+quest_id = "brush"
+quest_title = "Bring Brushes"
+required_item_id = "brush"
+completed_lines = Array[String](["Thanks for bringing my brushes!"])
+dialogue_lines = Array[String](["Hey! I forgot my brushes again...", "I was painting on the bridge and I must've forgotten them there..", "Bring them back please, will you?"])
+BrushquestStatus = NodePath("../../BrushQuestStatus")
+
+[node name="BrushQuestStatus" type="Node" parent="." unique_id=831099668]
+script = ExtResource("15_c00ee")
+
+[editable path="canvas_item"]
+[editable path="CanvasPointer/Control"]
 [editable path="Npc"]
 [editable path="Npc2"]
+[editable path="BrushPointer/Control"]
+[editable path="brush_item"]
+[editable path="Npc3"]

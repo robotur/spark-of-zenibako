@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://rtgylumxjaic"]
 
-[ext_resource type="Script" uid="uid://brc5td6txdlp0" path="res://scripts/PickupItem.gd" id="1_ffuom"]
+[ext_resource type="Script" uid="uid://brc5td6txdlp0" path="res://scripts/pickup_item.gd" id="1_ffuom"]
 [ext_resource type="Texture2D" uid="uid://crajlf78q0jkp" path="res://assets/images/items/New Piskel.png" id="2_30k61"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]

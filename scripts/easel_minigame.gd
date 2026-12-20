@@ -83,7 +83,7 @@ func _process(delta: float) -> void:
 	else:
 		progress_bar.value -= drain_speed *delta
 		player_bar.color = Color(1.0, 1.0, 1.0, 1.0)
-		
+
 	if progress_bar.value >= 100:
 		_finish(true)
 	elif progress_bar.value <= 0:
@@ -94,9 +94,8 @@ func _finish(success: bool) -> void:
 	_active = false
 	visible = false
 	minigame_finished.emit(success)
-	DialogueBox.play_quest_complete_sfx()
 	print("canvas minigame done")
-	if success:
+	if success == true:
 		DialogueBox.play_quest_complete_sfx()
 		CanvasquestStatus.on_easel_completed()
 	

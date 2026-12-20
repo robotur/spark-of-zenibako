@@ -97,7 +97,7 @@ func interact(player: Node) -> void:
 		await DialogueBox.dialogue_finished
 		player.can_move = true
 		return
-	
+	#IF YOU ALREADY HAVE ANOTHER QUEST (REJECT, BUSY)
 	elif QuestManager.is_busy() and not QuestManager.has_active_quest(quest_id):
 		DialogueBox.start_dialogue(speaker_name, busy_lines, -1)
 		await DialogueBox.dialogue_finished

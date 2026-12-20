@@ -2,6 +2,10 @@ extends Area2D
 
 @export var item_id: String = "canvas"
 
+signal picked_up(item_id: String)
+
+@onready var BrushquestStatus = $"../BrushQuestStatus"
+
 @export var quest_status: Node
 
 @export var already_holding_lines : Array[String] = [
@@ -39,6 +43,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				
 			get_viewport().set_input_as_handled()
 			player_in_range.pick_up_item(item_id, sprite.texture)
+			picked_up.emit(item_id)
 			print("item picked up !")
 			print("stage: ",CanvasquestStatus.stage)
 			queue_free()

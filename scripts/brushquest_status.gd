@@ -29,20 +29,20 @@ func _sync_pointer() -> void:
 		return
 	
 	#------------------------------------------------
-	print("SYNC stage=", stage, " typeof=", typeof(stage), " RETURN_ENUM=", Stage.RETURN, " eq=", stage == Stage.RETURN)
+	print("BRUSHQUEST SYNC stage=", stage, " typeof=", typeof(stage), " RETURN_ENUM=", Stage.RETURN, " eq=", stage == Stage.RETURN)
 	if stage == Stage.NOT_STARTED:
 		print("do not set pointer rn")
 		_clear_pointer()
 	elif stage == Stage.RETURN:
-		print("STAGE RETURN FIRED YOOHOOO HEEYYYYYYYYYYYYYYYASJDHAKSJDHASKJDHAKJHSDKJAHDASKJDASHDKJAHDKJSDH")
+		print("BRUSHQUEST STAGE RETURN FIRED YOOHOOO HEYYYYYYYYYYYYYYY")
 		_set_single_pointer_target(npc_target)
-		print("stage RETURN") #why is this not firing omg
+		print("BRUSHQUEST stage )++++_+_+_+_+_+_+_+_+_+_+_+_+") #why is this not firing omg
 	elif stage == Stage.FIND_ITEM:
 		_set_single_pointer_target(item_target)
-		print("stage FIND_CANVAS")
+		print("Brushquest STAGE FIND ITEM YOOOOOOOOOOOOOO---------------")
 	elif stage == Stage.DONE:
 		_clear_pointer()
-		print("stage DONE")
+		print("BRUSHQUEST stage DONE")
 
 func setup(p_pointer: Control, p_npc: Node2D, p_item: Node2D) -> void:
 	pointer = p_pointer

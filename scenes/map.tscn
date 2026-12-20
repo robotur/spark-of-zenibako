@@ -377,9 +377,9 @@ position = Vector2(93, 61)
 position = Vector2(-47, 58)
 mural_texture = SubResource("GradientTexture2D_mburh")
 
-[node name="CanvasPointer" parent="." unique_id=2122130365 instance=ExtResource("8_jh32y")]
+[node name="Pointer" parent="." unique_id=2122130365 instance=ExtResource("8_jh32y")]
 
-[node name="Control" parent="CanvasPointer" unique_id=83485322 node_paths=PackedStringArray("targets") instance=ExtResource("9_be0no")]
+[node name="Control" parent="Pointer" unique_id=83485322 node_paths=PackedStringArray("targets") instance=ExtResource("9_be0no")]
 visible = false
 anchors_preset = 0
 anchor_right = 0.0
@@ -391,7 +391,7 @@ grow_vertical = 1
 mouse_filter = 2
 targets = [NodePath("../../Npc"), NodePath("../../Easel"), NodePath("../../canvas_item")]
 
-[node name="Sprite2D" parent="CanvasPointer/Control" index="0" unique_id=1780015034]
+[node name="Sprite2D" parent="Pointer/Control" index="0" unique_id=1780015034]
 position = Vector2(16, 16)
 
 [node name="Npc" parent="." unique_id=288020258 instance=ExtResource("4_0cso3")]
@@ -399,7 +399,7 @@ position = Vector2(126, 58)
 collision_layer = 2
 
 [node name="InteractArea" parent="Npc" index="2" unique_id=8208245 node_paths=PackedStringArray("pointer", "npc_node", "easel_node", "canvas_node", "item_node")]
-pointer = NodePath("../../CanvasPointer/Control")
+pointer = NodePath("../../Pointer/Control")
 npc_node = NodePath("..")
 easel_node = NodePath("../../Easel")
 canvas_node = NodePath("../../canvas_item")
@@ -432,23 +432,6 @@ script = ExtResource("12_gw3fx")
 position = Vector2(33, 113)
 scale = Vector2(2, 2)
 
-[node name="BrushPointer" parent="." unique_id=43250154 instance=ExtResource("8_jh32y")]
-
-[node name="Control" parent="BrushPointer" unique_id=1660575206 node_paths=PackedStringArray("targets") instance=ExtResource("9_be0no")]
-visible = false
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_right = 36.0
-offset_bottom = 36.0
-grow_horizontal = 1
-grow_vertical = 1
-mouse_filter = 2
-targets = [NodePath("../../Npc"), NodePath("../../Easel"), NodePath("../../canvas_item")]
-
-[node name="Sprite2D" parent="BrushPointer/Control" index="0" unique_id=1780015034]
-position = Vector2(16, 16)
-
 [node name="brush_item" parent="." unique_id=1213723660 node_paths=PackedStringArray("quest_status") instance=ExtResource("5_2klcf")]
 position = Vector2(40, 150)
 item_id = "brush"
@@ -465,7 +448,7 @@ frame_progress = 0.0
 
 [node name="InteractArea" parent="Npc3" index="2" unique_id=8208245 node_paths=PackedStringArray("pointer", "npc_node", "item_node", "BrushquestStatus")]
 script = ExtResource("10_c00ee")
-pointer = NodePath("../../BrushPointer/Control")
+pointer = NodePath("../../Pointer/Control")
 npc_node = NodePath("..")
 item_node = NodePath("../../brush_item")
 in_progress_lines = Array[String](["Bring my brushes back plase."])
@@ -480,9 +463,8 @@ BrushquestStatus = NodePath("../../BrushQuestStatus")
 script = ExtResource("15_c00ee")
 
 [editable path="canvas_item"]
-[editable path="CanvasPointer/Control"]
+[editable path="Pointer/Control"]
 [editable path="Npc"]
 [editable path="Npc2"]
-[editable path="BrushPointer/Control"]
 [editable path="brush_item"]
 [editable path="Npc3"]

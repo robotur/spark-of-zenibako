@@ -24,7 +24,7 @@ func complete_quest(quest_id: String) -> void:
 		return
 	quests[quest_id]["completed"] = true
 	quests_updated.emit()
-	DialogueBox.quest_complete_sfx
+	DialogueBox.play_quest_complete_sfx()
 	
 func has_active_quest(quest_id: String) -> bool:
 	return quests.has(quest_id) and not quests[quest_id]["completed"]

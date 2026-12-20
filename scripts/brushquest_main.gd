@@ -39,9 +39,12 @@ const ambient_lines: Array[String] = [
 var player_in_range: CharacterBody2D = null
 
 func _ready() -> void:
+	if item_node != null and item_node.has_signal("picked_up"):
+		item_node.picked_up.connect(BrushquestStatus.on_item_pickup)
+	BrushquestStatus.setup(pointer, npc_node, item_node)
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
-	BrushquestStatus.setup(pointer, npc_node, item_node)
+
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D:
@@ -80,6 +83,7 @@ func interact(player: Node) -> void:
 	#if u have the item and talk to the npc
 	elif QuestManager.has_active_quest(quest_id) and _player_is_holding(player, required_item_id):
 		QuestManager.complete_quest(quest_id)
+		BrushquestStatus.turn_in_quest()
 		
 		DialogueBox.start_dialogue(speaker_name,completed_lines,-1)
 		if player.has_method("clear_held_item"):
@@ -87,6 +91,7 @@ func interact(player: Node) -> void:
 		await DialogueBox.dialogue_finished
 		player.can_move = true
 		
+
 	#IF u dont have the right item and talk again
 	elif QuestManager.has_active_quest(quest_id) and not _player_is_holding(player, required_item_id):
 		DialogueBox.start_dialogue(speaker_name,in_progress_lines,question_line)
@@ -126,7 +131,7 @@ func _on_choice_selected(accepted:bool) -> void:
 		print("user accepted quest")
 		if quest_id != "":
 			QuestManager.start_quest(quest_id, quest_title, required_item_id)
-			
+			BrushquestStatus.start_quest()
 		else:
 			push_warning("npc quest_id is empty")
 			print("npc quest_id is empty")

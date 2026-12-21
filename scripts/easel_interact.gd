@@ -5,10 +5,31 @@ extends Area2D
 @export var required_item_id: String = "canvas"
 @export var quest_id: String = "canvas_quest"
 
+@export var empty_texture: Texture2D
+@export var placed_texture: Texture2D
+
+@onready var easel_sprite: Sprite2D = $Sprite2D
+
+func texture_change(is_placed: bool) -> void:
+	if is_instance_valid(empty_texture) and is_instance_valid(placed_texture):
+		if is_placed == true:
+			print("~~~changed easel texture PLACED")
+			easel_sprite.texture = placed_texture
+		else:
+			easel_sprite.texture = empty_texture
+			print("changed easel texture EMPTY")
+			
+	else: print("easel texture change instance was not valid --")
+
 var player_in_range: CharacterBody2D = null
 var _completed: bool = false
 
+func _on_easel_mounted() -> void:
+	texture_change(true)
+
 func _ready() -> void:
+	if CanvasquestStatus.stage == CanvasquestStatus.Stage.RETURN or CanvasquestStatus.Stage.DONE:
+		CanvasquestStatus.easel_mounted.connect(_on_easel_mounted)
 	
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)

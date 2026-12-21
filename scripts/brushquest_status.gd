@@ -34,11 +34,13 @@ func _sync_pointer() -> void:
 		print("do not set pointer rn")
 		_clear_pointer()
 	elif stage == Stage.RETURN:
-		print("BRUSHQUEST STAGE RETURN FIRED YOOHOOO HEYYYYYYYYYYYYYYY")
-		_set_single_pointer_target(npc_target)
-		print("BRUSHQUEST stage )++++_+_+_+_+_+_+_+_+_+_+_+_+") #why is this not firing omg
+		if is_instance_valid(item_target):
+			print("BRUSHQUEST STAGE RETURN FIRED YOOHOOO HEYYYYYYYYYYYYYYY")
+			_set_single_pointer_target(npc_target)
+			print("BRUSHQUEST stage )++++_+_+_+_+_+_+_+_+_+_+_+_+") #why is this not firing omg
 	elif stage == Stage.FIND_ITEM:
-		_set_single_pointer_target(item_target)
+		if is_instance_valid(item_target):
+			_set_single_pointer_target(item_target)
 		print("Brushquest STAGE FIND ITEM YOOOOOOOOOOOOOO---------------")
 	elif stage == Stage.DONE:
 		_clear_pointer()

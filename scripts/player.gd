@@ -12,8 +12,13 @@ extends CharacterBody2D
 var _step_timer: float = 0.0
 
 var held_item: String = ""
+#var held_item_name: String = ""
 
-func pick_up_item(item_id: String, item_texture: Texture2D) -> void:
+#func pick_up_item(item_id: String, item_texture: Texture2D, source_node_name: String = "") -> void:
+func pick_up_item(item_id: String, item_texture: Texture2D, source_node_name: String = "") -> void:
+	#if held_item_name != "":
+	#held_item_name = source_node_name
+	#else: held_item_name = held_item
 	held_item = item_id
 	held_sprite.texture = item_texture
 	held_sprite.visible = true
@@ -22,6 +27,7 @@ func pick_up_item(item_id: String, item_texture: Texture2D) -> void:
 func clear_held_item() -> void:
 	print("clear held item run; before held_item", held_item, "/ sprite = ", held_sprite)
 	held_item = ""
+	#held_item_name = ""
 	if held_sprite != null:
 		held_sprite.texture = null
 		held_sprite.visible = false
@@ -84,6 +90,13 @@ func drop_item() -> void:
 	var item := pickup_scene.instantiate()
 	item.item_id = held_item
 	item.global_position = spawn_pos
+	
+	#if held_item_name != "":
+		#item.name = held_item_name
+		#
+	#if item.is_in_group("world_pickups"):
+		#item.add_to_group("world_pickups")
+	
 	get_parent().add_child(item)
 	
 	if item.has_node("Sprite2D") and held_sprite.texture != null:

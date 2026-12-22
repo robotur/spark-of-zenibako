@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://usdc7kmk2grr" path="res://scenes/npc.tscn" id="4_0cso3"]
 [ext_resource type="Texture2D" uid="uid://drcskycor2mom" path="res://assets/images/quest/easel/easel_empty.png" id="4_m335s"]
 [ext_resource type="PackedScene" uid="uid://rtgylumxjaic" path="res://scenes/PickupItem.tscn" id="5_2klcf"]
+[ext_resource type="Texture2D" uid="uid://bj41eh1hb1eeg" path="res://assets/images/quest/brush/brush_tile.png" id="5_m335s"]
 [ext_resource type="Texture2D" uid="uid://qpgh6wsqhi1m" path="res://assets/images/quest/easel/easel_item2.png" id="5_mo32q"]
 [ext_resource type="PackedScene" uid="uid://1l7hl0k2w07k" path="res://scenes/DropZone.tscn" id="6_2lpho"]
 [ext_resource type="PackedScene" uid="uid://i5x802dkcm3w" path="res://scenes/MuralZone.tscn" id="7_nakos"]
@@ -361,11 +362,16 @@ texture = ExtResource("4_m335s")
 3:3/0 = 0
 4:3/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sq6bu"]
+texture = ExtResource("5_m335s")
+0:0/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_qlg0r"]
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_2klcf")
 sources/1 = SubResource("TileSetAtlasSource_2lpho")
 sources/2 = SubResource("TileSetAtlasSource_4b7dj")
+sources/3 = SubResource("TileSetAtlasSource_sq6bu")
 
 [sub_resource type="Gradient" id="Gradient_nakos"]
 
@@ -421,10 +427,9 @@ position = Vector2(16, 16)
 position = Vector2(126, 58)
 collision_layer = 2
 
-[node name="InteractArea" parent="Npc" index="2" unique_id=8208245 node_paths=PackedStringArray("pointer", "npc_node", "easel_node", "canvas_node", "item_node")]
+[node name="InteractArea" parent="Npc" index="2" unique_id=8208245 node_paths=PackedStringArray("pointer", "npc_node", "canvas_node", "item_node")]
 pointer = NodePath("../../Pointer/Control")
 npc_node = NodePath("..")
-easel_node = NodePath("../../Easel")
 canvas_node = NodePath("../../canvas_item")
 item_node = NodePath("../../canvas_item")
 quest_id = "canvas"
@@ -450,9 +455,10 @@ placed_texture = ExtResource("14_sq6bu")
 position = Vector2(-0.5, 3)
 shape = SubResource("RectangleShape2D_8yn21")
 
-[node name="EaselMinigame" parent="Easel" unique_id=303794686 instance=ExtResource("11_mlgqr")]
+[node name="EaselMinigame" parent="Easel" unique_id=303794686 node_paths=PackedStringArray("easel_node") instance=ExtResource("11_mlgqr")]
 visible = false
 script = ExtResource("12_gw3fx")
+easel_node = NodePath("..")
 
 [node name="Sprite2D" type="Sprite2D" parent="Easel" unique_id=695321413]
 position = Vector2(0, -32)
@@ -463,12 +469,17 @@ position = Vector2(33, 113)
 scale = Vector2(2, 2)
 
 [node name="brush_item" parent="." unique_id=1213723660 node_paths=PackedStringArray("quest_status") instance=ExtResource("5_2klcf")]
-position = Vector2(40, 150)
+position = Vector2(100, 130)
 item_id = "brush"
 quest_status = NodePath("../BrushQuestStatus")
 
 [node name="Sprite2D" parent="brush_item" index="0" unique_id=1256143066]
+visible = false
 texture = ExtResource("16_6k6j1")
+
+[node name="Tile" type="Sprite2D" parent="brush_item" unique_id=668994747]
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("5_m335s")
 
 [node name="Npc3" parent="." unique_id=655282238 instance=ExtResource("4_0cso3")]
 position = Vector2(-100, 120)
@@ -479,12 +490,11 @@ animation = &"orange_cat_idle_left"
 autoplay = "orange_cat_idle_left"
 frame_progress = 0.0
 
-[node name="InteractArea" parent="Npc3" index="2" unique_id=8208245 node_paths=PackedStringArray("pointer", "npc_node", "item_node", "easel_node", "BrushquestStatus")]
+[node name="InteractArea" parent="Npc3" index="2" unique_id=8208245 node_paths=PackedStringArray("pointer", "npc_node", "item_node", "BrushquestStatus")]
 script = ExtResource("10_c00ee")
 pointer = NodePath("../../Pointer/Control")
 npc_node = NodePath("..")
 item_node = NodePath("../../brush_item")
-easel_node = NodePath("../../Easel")
 in_progress_lines = Array[String](["Bring my brushes back plase."])
 quest_id = "brush"
 quest_title = "Bring Brushes"

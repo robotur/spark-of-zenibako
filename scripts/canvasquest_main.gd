@@ -7,7 +7,7 @@ extends Area2D
 
 @export var pointer: Control
 @export var npc_node: Node2D
-@export var easel_node: Node2D
+@onready var easel_node: Area2D = $"../../Easel"
 @export var canvas_node: Node2D
 @export var item_node: Node2D
 

@@ -28,7 +28,8 @@ func _on_easel_mounted() -> void:
 	texture_change(true)
 
 func _ready() -> void:
-	if CanvasquestStatus.stage == CanvasquestStatus.Stage.RETURN or CanvasquestStatus.Stage.DONE:
+	if CanvasquestStatus.stage == CanvasquestStatus.Stage.RETURN or CanvasquestStatus.stage == CanvasquestStatus.Stage.DONE:
+		print("FIRED INSIDE _READY FUNCTION")
 		CanvasquestStatus.easel_mounted.connect(_on_easel_mounted)
 	
 	body_entered.connect(_on_body_entered)
@@ -49,14 +50,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("interact"):
 		#check if player is holding the canvas
-		if required_item_id != "" and "held_item_id" in player and player.held_item_id != required_item_id:
+		#print("REQUIRED ITEM ID: ",required_item_id, " HOLDING ITEM: ", player.held_item)
+		if required_item_id != "" and ("held_item" in player) and player.held_item == required_item_id:
+			get_viewport().set_input_as_handled()
+			player.set_physics_process(false)
+			easel_minigame.minigame_finished.connect(_on_minigame_finished, CONNECT_ONE_SHOT)
+			easel_minigame.start()
+		else:
 			print("needed item: ", required_item_id)
 			return
-			
-		get_viewport().set_input_as_handled()
-		player.set_physics_process(false)
-		easel_minigame.minigame_finished.connect(_on_minigame_finished, CONNECT_ONE_SHOT)
-		easel_minigame.start()
+
 		
 func _on_minigame_finished(success: bool) -> void:
 	var active_player: CharacterBody2D = player_in_range if player_in_range != null else player

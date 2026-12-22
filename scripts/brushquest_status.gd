@@ -15,7 +15,6 @@ var pointer: Control = null
 
 var stage: Stage = Stage.NOT_STARTED
 var npc_target: Node2D = null
-var easel_target: Node2D = null
 var item_target: Node2D = null
 
 func _clear_pointer() -> void:
@@ -85,15 +84,5 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-#func _process(delta: float) -> void:
-	#match stage:
-		#Stage.NOT_STARTED:
-			#print("stage NOT STARTED")
-		#Stage.RETURN:
-			#print("stage RETURN")
-		#Stage.FIND_CANVAS:
-			#print("stage FIND_CANVAS")
-		#Stage.ON_EASEL:
-			#print("stage ON_EASEL")
-		#Stage.DONE:
-			#print("stage DONE")
+func _process(delta: float) -> void:
+	pass

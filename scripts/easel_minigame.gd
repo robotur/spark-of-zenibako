@@ -7,6 +7,8 @@ signal minigame_finished(success: bool)
 @onready var player_bar: ColorRect = $PanelContainer/MarginContainer/HBoxContainer/track/bar
 @onready var progress_bar: ProgressBar = $PanelContainer/MarginContainer/HBoxContainer/ProgressBar
 
+@export var easel_node: Area2D
+
 @export var gravity: float = 1000.0
 @export var lift_force: float = 1000.0
 @export var fill_speed: float = 25.0
@@ -22,7 +24,6 @@ var _active: bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	visible = false
-
 
 func start() -> void:
 	visible = true
@@ -98,6 +99,10 @@ func _finish(success: bool) -> void:
 	if success == true:
 		DialogueBox.play_quest_complete_sfx()
 		CanvasquestStatus.on_easel_completed()
+		if is_instance_valid(easel_node):
+			easel_node.texture_change(true)
+		
+	
 	
 func _pick_new_green_target() -> void:
 	var max_y := track.size.y - green_zone.size.y

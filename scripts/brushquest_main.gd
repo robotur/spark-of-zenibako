@@ -7,7 +7,7 @@ extends Area2D
 @export var npc_node: Node2D
 @export var item_node: Node2D
 
-@export var easel_node: Area2D
+
 
 @export var in_progress_lines: Array[String] = ["Bring my brushes back plase."]
 @export var quest_id: String = ""
@@ -87,8 +87,7 @@ func interact(player: Node) -> void:
 		QuestManager.complete_quest(quest_id)
 		BrushquestStatus.turn_in_quest()
 		
-		if is_instance_valid(easel_node):
-			easel_node.texture_change(true)
+
 		
 		DialogueBox.start_dialogue(speaker_name,completed_lines,-1)
 		if player.has_method("clear_held_item"):

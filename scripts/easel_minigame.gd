@@ -9,11 +9,13 @@ signal minigame_finished(success: bool)
 
 @export var easel_node: Area2D
 
-@export var gravity: float = 1000.0
+@export var gravity: float = 800.0
 @export var lift_force: float = 1000.0
-@export var fill_speed: float = 25.0
-@export var drain_speed: float = 5.0
-@export var green_speed: float = 50.0
+@export var fill_speed: float = 10.0
+@export var drain_speed: float = 7.5
+@export var green_speed: float = 40.0
+
+@onready var anim: AnimationPlayer = $PanelContainer2/ColorRect/AnimationPlayer
 
 var _bar_velocity: float = 0.0
 var _green_target_y: float = 0.0
@@ -80,9 +82,11 @@ func _process(delta: float) -> void:
 	var overlap := bar_bot >= green_top and bar_top <= green_bot
 	if overlap:
 		progress_bar.value += fill_speed*delta
+		anim.play("lower"); anim.seek(progress_bar.value, true)
 		player_bar.color = Color(0.871, 0.88, 0.276, 1.0)
 	else:
 		progress_bar.value -= drain_speed *delta
+		anim.play("lower"); anim.seek(progress_bar.value, true)
 		player_bar.color = Color(1.0, 1.0, 1.0, 1.0)
 
 	if progress_bar.value >= 100:

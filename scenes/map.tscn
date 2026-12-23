@@ -402,7 +402,7 @@ texture = ExtResource("5_mo32q")
 [node name="DropZone" parent="." unique_id=1572410878 instance=ExtResource("6_2lpho")]
 position = Vector2(93, 61)
 
-[node name="Area2D2" parent="." unique_id=1453171800 instance=ExtResource("7_nakos")]
+[node name="MuralZone" parent="." unique_id=1453171800 instance=ExtResource("7_nakos")]
 position = Vector2(-47, 58)
 mural_texture = SubResource("GradientTexture2D_mburh")
 

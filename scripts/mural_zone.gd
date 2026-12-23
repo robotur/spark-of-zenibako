@@ -3,9 +3,17 @@ extends Area2D
 @export var mural_texture: Texture2D
 @export var viewer_scene: PackedScene #drag muralviewer scene here
 
+@export var mural_id: int = -1
+var is_named: bool = false
+
+var saved_name: String = ""
+
 var player_in_range: CharacterBody2D = null
 var active_viewer: CanvasLayer = null
 
+func _process(delta: float) -> void:
+	#print(saved_name)
+	pass
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
@@ -32,9 +40,14 @@ func _open_mural() -> void:
 	player_in_range.can_move = false
 	active_viewer = viewer_scene.instantiate()
 	get_tree().current_scene.add_child(active_viewer)
-	active_viewer.show_mural(mural_texture)
+	active_viewer.show_mural(mural_texture, saved_name)
+	active_viewer.mural_named.connect(_on_mural_named)
 	active_viewer.closed.connect(_on_viewer_closed)
 	
+func _on_mural_named(new_name: String) -> void:
+	saved_name = new_name
+	print("saved mural ---", saved_name)
+
 func _on_viewer_closed() -> void:
 	if active_viewer != null:
 		active_viewer.queue_free()
